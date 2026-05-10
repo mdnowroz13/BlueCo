@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
+  // Check if we have an active connection or if it's currently connecting
+  if (mongoose.connection.readyState >= 1) {
+    return mongoose.connection;
+  }
+
   const mongoUri = process.env.MONGO_URI;
 
   if (!mongoUri) {

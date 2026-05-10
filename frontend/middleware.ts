@@ -14,14 +14,16 @@ const roleHome: Record<string, string> = {
   employee: '/employee/dashboard',
 };
 
+import { PERMISSIONS } from './lib/permissions.registry';
+
 const employeeRoutePermissions: Record<string, string> = {
-  '/employee/tasks': 'tasks:read',
-  '/employee/profile': 'profile:read',
-  '/employee/schedule': 'schedule:read',
-  '/employee/payments': 'payments:read',
-  '/employee/tickets': 'tickets:read',
-  '/employee/admissions': 'admissions:read',
-  '/employee/reports': 'reports:read',
+  '/employee/tasks': PERMISSIONS.TASKS.READ,
+  '/employee/profile': PERMISSIONS.PROFILE.READ,
+  '/employee/schedule': PERMISSIONS.SCHEDULE.READ,
+  '/employee/payments': PERMISSIONS.PAYMENTS.READ,
+  '/employee/tickets': PERMISSIONS.TICKETS.READ,
+  '/employee/admissions': PERMISSIONS.ADMISSIONS.READ,
+  '/employee/reports': PERMISSIONS.REPORTS.READ,
 };
 
 export function middleware(request: NextRequest) {

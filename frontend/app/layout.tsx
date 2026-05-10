@@ -59,10 +59,19 @@ export const metadata: Metadata = {
   },
 };
 
+import QueryProvider from '../providers/QueryProvider';
+import { ToastProvider } from '../context/ToastContext';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <QueryProvider>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
+        </QueryProvider>
+      </body>
     </html>
   );
 }

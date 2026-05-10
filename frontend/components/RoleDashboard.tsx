@@ -5,7 +5,7 @@ import { Activity, BarChart3, CircleDollarSign, ShieldCheck } from 'lucide-react
 import api from '../lib/api';
 import RoleShell from './RoleShell';
 import { roleLabels, type Role } from '../lib/auth';
-import { can } from '../lib/permissions';
+import { can } from '../lib/permissions.registry';
 
 const endpoints: Record<Role, string> = {
   super_admin: '/super-admin/dashboard',

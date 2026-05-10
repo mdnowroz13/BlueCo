@@ -257,7 +257,14 @@ export default function BatchesPage() {
               <Loading />
             ) : filteredBatches.length > 0 ? (
               <DataTable
-                columns={['ID', 'name', 'sport', 'coachName', 'timing', 'capacity']}
+                columns={[
+                  { key: 'ID', header: 'ID' },
+                  { key: 'name', header: 'Session Name' },
+                  { key: 'sport', header: 'Sport' },
+                  { key: 'coachName', header: 'Coach' },
+                  { key: 'timing', header: 'Timing' },
+                  { key: 'capacity', header: 'Capacity' },
+                ]}
                 rows={filteredBatches.map((batch) => ({
                   id: batch._id,
                   ID: batch._id.substring(batch._id.length - 6).toUpperCase(),
@@ -269,19 +276,24 @@ export default function BatchesPage() {
                   raw: batch,
                 }))}
                 renderActions={(row) => (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-end gap-2">
                     <button
                       onClick={() => handleEdit(row.raw)}
                       className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition"
                     >
                       Edit
                     </button>
+                    <button
+                      onClick={() => {
+                        const batch = batches.find((item) => item._id === row.id);
+                        if (batch) setDeleteTarget({ id: row.id as string, label: batch.name });
+                      }}
+                      className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100 transition"
+                    >
+                      Delete
+                    </button>
                   </div>
                 )}
-                onDelete={(id) => {
-                  const batch = batches.find((item) => item._id === id);
-                  if (batch) setDeleteTarget({ id, label: batch.name });
-                }}
                 emptyMessage="No training sessions found."
               />
             ) : (

@@ -239,30 +239,42 @@ export default function AttendancePage() {
               {loading ? (
                 <Loading />
               ) : (
-                <DataTable
-                  columns={['studentName', 'sport', 'date', 'status']}
-                  rows={filteredRecords.map((record) => ({
-                    id: record._id,
-                    studentName: record.studentName,
-                    sport: record.sport,
-                    date: record.date,
-                    status: record.status,
-                    raw: record,
-                  }))}
-                  renderActions={(row) => (
-                    <button
-                      type="button"
-                      aria-label={`Edit attendance for ${row.studentName}`}
-                      onClick={() => handleEdit(row.raw)}
-                      className="rounded-full border border-slate-600 bg-white/5 px-3 py-1 text-sm text-slate-200 transition hover:border-accent/40 hover:text-white"
-                    >
-                      Edit
-                    </button>
-                  )}
-                  onDelete={(id) => {
-                    const record = records.find((item) => item._id === id);
-                    if (record) setDeleteTarget({ id, label: record.studentName });
-                  }}
+                  <DataTable
+                    columns={[
+                      { key: 'studentName', header: 'Student Name' },
+                      { key: 'sport', header: 'Sport' },
+                      { key: 'date', header: 'Date' },
+                      { key: 'status', header: 'Status' },
+                    ]}
+                    rows={filteredRecords.map((record) => ({
+                      id: record._id,
+                      studentName: record.studentName,
+                      sport: record.sport,
+                      date: record.date,
+                      status: record.status,
+                      raw: record,
+                    }))}
+                    renderActions={(row) => (
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleEdit(row.raw)}
+                          className="rounded-full border border-slate-600 bg-white/5 px-3 py-1 text-sm text-slate-200 transition hover:border-accent/40 hover:text-white"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const record = records.find((item) => item._id === row.id);
+                            if (record) setDeleteTarget({ id: row.id as string, label: record.studentName });
+                          }}
+                          className="rounded-full border border-red-500/50 bg-red-500/10 px-3 py-1 text-sm text-red-400 transition hover:bg-red-500/20"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    )}
                   emptyMessage="No matching attendance entries found."
                 />
               )}

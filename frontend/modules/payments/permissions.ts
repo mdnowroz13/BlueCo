@@ -1,0 +1,7 @@
+import { PERMISSIONS } from '../../lib/permissions.registry';
+
+export const PAYMENT_PERMS = {
+  READ: PERMISSIONS.PAYMENTS.READ,
+  WRITE: PERMISSIONS.PAYMENTS.WRITE,
+  DELETE: PERMISSIONS.PAYMENTS.DELETE,
+} as const;

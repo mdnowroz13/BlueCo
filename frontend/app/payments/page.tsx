@@ -492,10 +492,17 @@ export default function PaymentsPage() {
               <Loading />
             ) : filteredPayments.length > 0 ? (
               <DataTable
-                columns={['ID', 'studentName', 'amount', 'status', 'month', 'paidAt']}
+                columns={[
+                  { key: 'ID', header: 'ID' },
+                  { key: 'studentName', header: 'Student Name' },
+                  { key: 'amount', header: 'Amount' },
+                  { key: 'status', header: 'Status' },
+                  { key: 'month', header: 'Month' },
+                  { key: 'paidAt', header: 'Date Paid' },
+                ]}
                 rows={paymentRows}
                 renderActions={(row) => (
-                  <>
+                  <div className="flex items-center justify-end gap-2">
                     <button
                       type="button"
                       aria-label={`Edit payment for ${row.raw.studentName}`}
@@ -504,13 +511,18 @@ export default function PaymentsPage() {
                     >
                       <Pencil size={16} />
                     </button>
-                  </>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const payment = payments.find((item) => item._id === row.id);
+                        if (payment) setDeleteTarget({ id: row.id as string, label: payment.studentName });
+                      }}
+                      className="rounded-xl bg-red-50 p-2 text-red-600 hover:bg-red-100 transition"
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
                 )}
-                onDelete={(id) => {
-                  const payment = payments.find((item) => item._id === id);
-                  if (payment) setDeleteTarget({ id, label: payment.studentName });
-                }}
-                emptyMessage="No payments recorded yet."
               />
             ) : (
               <div className="p-20 flex flex-col items-center">

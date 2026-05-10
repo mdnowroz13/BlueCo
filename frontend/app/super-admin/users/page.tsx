@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import UserTable from '../../../components/tables/UserTable';
 
 export default function Page() {
-  return <RoleDashboard role="super_admin" title="Global User Directory" section="All roles and tenants" />;
+  return <UserTable />;
 }

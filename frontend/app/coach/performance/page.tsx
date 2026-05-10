@@ -1,6 +1,6 @@
 import RoleDashboard from '../../../components/RoleDashboard';
-import { permissions } from '../../../lib/permissions';
+import { PERMISSIONS } from '../../../lib/permissions.registry';
 
 export default function Page() {
-  return <RoleDashboard role="coach" title="Performance Reports" section="Player development" requiredPermission={permissions.performanceWrite} />;
+  return <RoleDashboard role="coach" title="Performance Reports" section="Player development" requiredPermission={PERMISSIONS.PERFORMANCE.WRITE} />;
 }

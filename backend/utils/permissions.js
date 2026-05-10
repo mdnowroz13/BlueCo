@@ -3,6 +3,7 @@ const {
   ACADEMY_ADMIN_PERMISSIONS,
   COACH_PERMISSIONS,
   EMPLOYEE_TYPE_PERMISSIONS,
+  STUDENT_PERMISSIONS,
 } = require('../constants/permissions');
 
 const unique = (items) => [...new Set((items || []).filter(Boolean))];
@@ -22,7 +23,7 @@ const getEffectivePermissions = (user = {}) => {
     ]);
   }
   if (user.role === ROLES.STUDENT) {
-    return unique(['profile:read', 'student:dashboard']);
+    return unique([...STUDENT_PERMISSIONS, ...(user.permissions || [])]);
   }
   return unique(user.permissions || []);
 };

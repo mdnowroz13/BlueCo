@@ -1,6 +1,6 @@
 import RoleDashboard from '../../../components/RoleDashboard';
-import { permissions } from '../../../lib/permissions';
+import { PERMISSIONS } from '../../../lib/permissions.registry';
 
 export default function Page() {
-  return <RoleDashboard role="employee" title="Payments Desk" section="Accountant access" requiredPermission={permissions.paymentsRead} />;
+  return <RoleDashboard role="employee" title="Payments Desk" section="Accountant access" requiredPermission={PERMISSIONS.PAYMENTS.READ} />;
 }

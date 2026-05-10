@@ -258,11 +258,11 @@ export default function HomePage() {
             ⚡ India's Smartest Sports Academy Platform
           </div>
 
-          <h1 className="text-6xl font-black leading-none md:text-8xl">
+          <h1 className="text-4xl font-black leading-none md:text-6xl lg:text-8xl">
             PlayGrid AI.
           </h1>
 
-          <h2 className="mt-4 bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-5xl font-black text-transparent md:text-7xl">
+          <h2 className="mt-4 bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-3xl font-black text-transparent md:text-5xl lg:text-7xl">
             Scale Your Academy Smarter
           </h2>
 
@@ -271,19 +271,19 @@ export default function HomePage() {
             cricket, swimming and 50+ sports.
           </p>
 
-          <div className="mt-12 flex flex-col items-center justify-center gap-5 sm:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
   <Link
     href="/login"
-    className="rounded-full border border-cyan-300/50 bg-white/10 px-10 py-5 text-lg font-bold text-cyan-100 backdrop-blur transition hover:scale-105 hover:bg-cyan-300/20"
+    className="w-full sm:w-auto rounded-full border border-cyan-300/50 bg-white/10 px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-lg font-bold text-cyan-100 text-center backdrop-blur transition hover:scale-105 hover:bg-cyan-300/20"
   >
     Login
   </Link>
 
-  <a href="#contact" className="flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 px-10 py-5 text-lg font-bold text-white transition hover:scale-105">
+  <a href="#contact" className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-lg font-bold text-white transition hover:scale-105">
     Start Free Trial <ArrowRight />
   </a>
 
-  <a href="#features" className="rounded-full border border-white/20 bg-white/5 px-10 py-5 text-lg font-semibold backdrop-blur hover:bg-white/10">
+  <a href="#features" className="w-full sm:w-auto rounded-full border border-white/20 bg-white/5 px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-lg font-semibold text-center backdrop-blur hover:bg-white/10">
     View Features
   </a>
 </div>
@@ -308,14 +308,14 @@ export default function HomePage() {
       </section>
 
       {/* DASHBOARD SHOWCASE */}
-      <section className="relative bg-[#081223] px-6 py-28">
+      <section className="relative bg-[#081223] px-6 py-16 md:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
             <div className="mx-auto mb-6 w-fit rounded-full border border-cyan-400/20 bg-cyan-400/10 px-6 py-2 text-cyan-300">
               🏆 Champions FC — Live Results
             </div>
 
-            <h2 className="text-5xl font-black">
+            <h2 className="text-3xl md:text-5xl font-black">
               "Transformed Our Academy in 30 Days"
             </h2>
 
@@ -335,7 +335,7 @@ export default function HomePage() {
                 key={item[0]}
                 className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur"
               >
-                <h3 className="text-5xl font-black">{item[0]}</h3>
+                <h3 className="text-4xl md:text-5xl font-black">{item[0]}</h3>
 
                 <p className="mt-3 text-slate-400">{item[1]}</p>
               </div>
@@ -356,7 +356,7 @@ export default function HomePage() {
       </section>
 
       {/* STATS */}
-      <section className="grid grid-cols-2 gap-10 bg-[#f4f1e6] px-6 py-20 text-center text-black md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-6 bg-[#f4f1e6] px-6 py-12 text-center text-black md:gap-10 md:py-20 md:grid-cols-4">
         {[
           ['500+', 'Academies'],
           ['25,000+', 'Students'],
@@ -364,7 +364,7 @@ export default function HomePage() {
           ['87%', 'Collection Rate'],
         ].map((item) => (
           <div key={item[0]}>
-            <h3 className="text-5xl font-black text-blue-600">{item[0]}</h3>
+            <h3 className="text-3xl md:text-4xl lg:text-5xl font-black text-blue-600">{item[0]}</h3>
 
             <p className="mt-4 text-xl text-slate-600">{item[1]}</p>
           </div>
@@ -374,7 +374,7 @@ export default function HomePage() {
       {/* FEATURES */}
       <section
         id="features"
-        className="bg-[#f4f1e6] px-6 py-28 text-black"
+        className="bg-[#f4f1e6] px-6 py-16 md:py-28 text-black"
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
@@ -382,7 +382,7 @@ export default function HomePage() {
               12 Powerful Modules
             </div>
 
-            <h2 className="mt-6 text-6xl font-black">
+            <h2 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black">
               Everything Your Academy Needs
             </h2>
 
@@ -417,7 +417,7 @@ export default function HomePage() {
       {/* REVIEWS */}
       <section
         id="reviews"
-        className="bg-[#f4f1e6] px-6 py-28 text-black"
+        className="bg-[#f4f1e6] px-6 py-16 md:py-28 text-black"
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
@@ -425,7 +425,7 @@ export default function HomePage() {
               Trusted by Champions
             </div>
 
-            <h2 className="mt-6 text-6xl font-black">
+            <h2 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black">
               Loved by Academy Owners
             </h2>
           </div>
@@ -458,11 +458,11 @@ export default function HomePage() {
       {/* PRICING */}
       <section
         id="pricing"
-        className="bg-[#f4f1e6] px-6 py-28 text-black"
+        className="bg-[#f4f1e6] px-6 py-16 md:py-28 text-black"
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-6xl font-black">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black">
               Start Free, Scale as You Grow
             </h2>
 
@@ -496,9 +496,9 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="bg-[#f4f1e6] px-6 py-28 text-black">
+      <section id="faq" className="bg-[#f4f1e6] px-6 py-16 md:py-28 text-black">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-center text-5xl font-black">FAQs</h2>
+          <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-black">FAQs</h2>
           <div className="mt-16 space-y-6">
             {faqs.map((faq, i) => (
               <div key={i} className="rounded-3xl border border-slate-200 bg-white p-8">
@@ -515,7 +515,7 @@ export default function HomePage() {
       {/* CONTACT */}
       <section
         id="contact"
-        className="bg-[#f4f1e6] px-6 py-28 text-black"
+        className="bg-[#f4f1e6] px-6 py-16 md:py-28 text-black"
       >
         <div className="mx-auto grid max-w-7xl gap-20 lg:grid-cols-2">
           <div>
@@ -523,7 +523,7 @@ export default function HomePage() {
               Get in Touch
             </div>
 
-            <h2 className="mt-8 text-6xl font-black">
+            <h2 className="mt-8 text-4xl md:text-5xl lg:text-6xl font-black">
               Let's Talk About Your Academy
             </h2>
 
@@ -549,7 +549,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-[40px] bg-white p-10 shadow-2xl">
+          <form onSubmit={handleSubmit} className="rounded-[30px] md:rounded-[40px] bg-white p-6 md:p-10 shadow-2xl">
             <div className="grid gap-6 md:grid-cols-2">
               <input
                 name="name" required value={form.name} onChange={handleChange}
@@ -613,10 +613,10 @@ export default function HomePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-gradient-to-r from-cyan-500 to-blue-700 px-6 py-28 text-center">
+      <section className="bg-gradient-to-r from-cyan-500 to-blue-700 px-6 py-16 md:py-28 text-center">
         <Trophy className="mx-auto h-16 w-16 text-white" />
 
-        <h2 className="mt-8 text-6xl font-black">
+        <h2 className="mt-8 text-4xl md:text-5xl lg:text-6xl font-black">
           Ready to Transform Your Academy?
         </h2>
 
@@ -630,7 +630,7 @@ export default function HomePage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-[#060816] px-6 py-20">
+      <footer className="border-t border-white/10 bg-[#060816] px-6 py-12 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-4">
           <div>
             <h3 className="text-3xl font-black">PlayGrid AI</h3>

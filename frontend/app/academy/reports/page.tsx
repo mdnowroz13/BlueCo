@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import ReportTable from '../../../components/tables/ReportTable';
 
 export default function Page() {
-  return <RoleDashboard role="academy_admin" title="Academy Reports" section="Tenant analytics" />;
+  return <ReportTable />;
 }

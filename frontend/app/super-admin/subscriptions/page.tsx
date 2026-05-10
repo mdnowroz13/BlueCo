@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import SubscriptionTable from '../../../components/tables/SubscriptionTable';
 
 export default function Page() {
-  return <RoleDashboard role="super_admin" title="Subscription Operations" section="Plans and billing" />;
+  return <SubscriptionTable />;
 }

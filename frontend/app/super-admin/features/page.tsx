@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import FeatureTable from '../../../components/tables/FeatureTable';
 
 export default function Page() {
-  return <RoleDashboard role="super_admin" title="Feature Permissions" section="Global entitlements" />;
+  return <FeatureTable />;
 }

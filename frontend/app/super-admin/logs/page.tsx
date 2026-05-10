@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import LogTable from '../../../components/tables/LogTable';
 
 export default function Page() {
-  return <RoleDashboard role="super_admin" title="System Audit Logs" section="Security observability" />;
+  return <LogTable />;
 }

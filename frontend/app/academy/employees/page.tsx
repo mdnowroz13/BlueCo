@@ -1,5 +1,5 @@
-import RoleDashboard from '../../../components/RoleDashboard';
+import EmployeeTable from '../../../components/tables/EmployeeTable';
 
 export default function Page() {
-  return <RoleDashboard role="academy_admin" title="Employee Management" section="Academy scoped" />;
+  return <EmployeeTable />;
 }
